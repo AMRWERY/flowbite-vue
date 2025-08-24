@@ -1,0 +1,18 @@
+import './assets/main.css'
+
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+
+import App from './App.vue'
+import router from './router'
+
+const app = createApp(App)
+
+//flowbite
+import directives from './directives/v-flowbite';
+app.directive('flowbite', directives);
+
+app.use(createPinia())
+app.use(router)
+
+app.mount('#app')
